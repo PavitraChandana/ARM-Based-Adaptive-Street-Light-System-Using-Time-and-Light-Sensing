@@ -1,2 +1,0 @@
-ARM-Based-Smart-Street-Light-System-Using-Time-and-Light-Sensing
-An ARM7 LPC2148-based Adaptive Smart Street Light System that uses RTC-based time scheduling and LDR-based environmental illumination sensing with ADC to automate streetlight operation. The system integrates an LCD display, keypad configuration, and external interrupt-based menu control for intelligent and efficient streetlight management.
