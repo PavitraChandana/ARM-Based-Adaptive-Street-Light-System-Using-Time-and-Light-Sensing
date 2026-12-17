@@ -69,14 +69,14 @@ This project uses *two conditions together*:
 <div align="center">
 
 ### 🔌 Working Hardware Setup
-<img src="images/working-setup.jpeg" alt="LPC2148 board wired with LCD and LDR module" width="750">
+<img src="image.png" alt="LPC2148 board wired with LCD and LDR module" width="750">
 
 LPC2148 board connected to the LCD and LDR module
 
 <br>
 
 ### 📋 On-Device Menu
-<img src="images/lcd-menu.jpeg" alt="LCD showing Edit RTC and Schedule menu" width="600">
+<img src="image.png" alt="LCD showing Edit RTC and Schedule menu" width="600">
 
 Main menu on the 16x2 LCD
 
