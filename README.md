@@ -1,6 +1,7 @@
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:2c5364,100:f7b733&height=220&section=header&text=Adaptive%20Street%20Light&fontSize=46&fontColor=ffffff&desc=Time%20%2B%20Darkness%20Based%20Control&descAlignY=60" width="100%" alt="Adaptive Street Light">
+<br>
 
 ### 💡 *Light only when it is needed*
 
