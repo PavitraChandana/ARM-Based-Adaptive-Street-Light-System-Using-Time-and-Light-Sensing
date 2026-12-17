@@ -78,6 +78,9 @@ LPC2148 board connected to the LCD and LDR module
 ### 📋 On-Device Menu
 <img src="image.png" alt="LCD showing Edit RTC and Schedule menu" width="600">
 
+### 📋 On-LCD Menu
+<img src="image.png" alt="LCD showing Edit RTC and Schedule menu" width="600">
+
 Main menu on the 16x2 LCD
 
 </div>
