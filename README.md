@@ -1,91 +1,81 @@
 <div align="center">
 
-# 💡 Adaptive Street Light Control
-### Using Time and Environmental Illumination
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:2c5364,100:f7b733&height=220&section=header&text=Adaptive%20Street%20Light&fontSize=46&fontColor=ffffff&desc=Time%20%2B%20Darkness%20Based%20Control&descAlignY=60" width="100%" alt="Adaptive Street Light">
 
-A smart street light that switches ON only when it is **scheduled* and *dark.
+### 💡 *Light only when it is needed*
 
-![Language](https://img.shields.io/badge/Language-Embedded%20C-blue?style=for-the-badge&logo=c)
-![MCU](https://img.shields.io/badge/MCU-LPC2148-green?style=for-the-badge)
-![Core](https://img.shields.io/badge/Core-ARM7TDMI--S-orange?style=for-the-badge)
-![IDE](https://img.shields.io/badge/IDE-Keil%20µVision-purple?style=for-the-badge)
+![C](https://img.shields.io/badge/Embedded%20C-00599C?style=for-the-badge&logo=c&logoColor=white)
+![MCU](https://img.shields.io/badge/LPC2148-2E7D32?style=for-the-badge)
+![Core](https://img.shields.io/badge/ARM7TDMI--S-E65100?style=for-the-badge)
+![IDE](https://img.shields.io/badge/Keil%20µVision-6A1B9A?style=for-the-badge)
+
+**[🎯 Overview](#-why-this-project)** • **[✨ Features](#-features)** • **[📸 Gallery](#-project-gallery)** • **[📌 Pins](#-pin-map)** • **[🚀 Run](#-build-and-run)** • **[👩‍💻 Author](#-author)**
 
 <br>
 
-<img src="images/lpc2148-board.jpeg" alt="Vector LPC2148 ARM7 development board" width="850">
-
-📘 Project brief: Vector India – Adaptive Street Light Control Using Time and Environmental Illumination
+<img src="LPC2148%20board.jpeg" alt="Figure 1" width="850">
+<br>
+<sub><b>Figure 1</b> · Vector LPC2148 ARM7 Development Board</sub>
 
 </div>
 
----
+> [!NOTE]
+> Project brief: *Vector India – Adaptive Street Light Control Using Time and Environmental Illumination*
 
-## 📑 Table of Contents
-
-| | | |
-|---|---|---|
-| [🎯 Why This Project](#-why-this-project) | [✨ Features](#-features) | [📸 Gallery](#-project-gallery) |
-| [⚙️ How It Works](#️-how-it-works) | [🔧 Hardware](#-hardware) | [📌 Pin Map](#-pin-map) |
-| [🧰 Software](#-software-and-tools) | [📂 Structure](#-repository-structure) | [📋 Menu](#-the-menu) |
-| [🖥️ LCD Display](#️-the-lcd-display) | [🌗 Light Sensing](#-light-sensing-ldr) | [🚀 Build and Run](#-build-and-run) |
-| [🧪 Simulation](#-simulation-in-proteus) | [✅ Testing](#-testing-each-module) | [⚠️ Limitations](#️-known-limitations) |
-| [🔮 Improvements](#-possible-improvements) | [👩‍💻 Author](#-author) | |
-
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## 🎯 Why This Project
 
-Most street lights run on a fixed timer or a manual switch. A fixed timer wastes energy: sunset moves through the year, and on a dark, stormy afternoon the lights stay off when they are needed.
+Fixed timers waste energy: sunset shifts through the year, and on a stormy afternoon the lights stay off when needed. This project checks **two conditions together**.
 
-This project uses *two conditions together*:
+<div align="center">
 
-| Condition | Source | Requirement |
-|:---:|:---:|---|
-| ⏰ *Time* | Real-time clock | Inside the ON–OFF window |
-| 🌙 *Darkness* | LDR sensor | Ambient light below the threshold |
+### ⏰ Scheduled Time &nbsp; ➕ &nbsp; 🌙 Darkness &nbsp; 🟰 &nbsp; 💡 Light ON
 
-> 💡 The light turns *ON only when both are true*, which saves energy and improves reliability.
+</div>
 
----
+> [!IMPORTANT]
+> The light turns **ON only when both are true**.
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## ✨ Features
 
-- ⏰ *RTC scheduling* with ON and OFF time (hours, minutes *and seconds), including windows that **cross midnight* (for example 18:00:00 to 06:00:00).
-- 🌗 *Ambient light sensing* with an LDR on the 10-bit ADC, converted to an approximate *lux* value.
-- ⚡ *Interrupt-driven menu*: a switch on an external interrupt opens it at any moment, with no polling of the switch in the main loop.
-- 🔢 *On-device editing with a 4x4 keypad*, one field at a time:
-  - Time: hour, minute, second
-  - Date: date, month, year
-  - Weekday
-  - Schedule: ON and OFF time
-- 🛡️ *Input validation: out-of-range values are rejected, days per month and **leap years* are handled, and the date is corrected if a month or year change makes it invalid.
-- 🖥️ *16x2 LCD* showing the clock, weekday, date and street light state.
-- 🔒 *Start-up safety*: impossible RTC values (for example after power loss) are detected and replaced with valid ones.
+> ⏰ **Smart Scheduling**<br>ON/OFF times with seconds, including windows that cross midnight.
 
----
+> 🌗 **Light Sensing**<br>LDR on the 10-bit ADC, converted to approximate lux.
+
+> ⚡ **Interrupt-Driven Menu**<br>Opens any time using an external interrupt, without polling the switch.
+
+> 🔢 **Keypad Editing**<br>Time, date, weekday and schedule, one field at a time.
+
+> 🛡️ **Safe Input**<br>Rejects invalid values, handles leap years and fixes impossible RTC values at start-up.
+
+> 🖥️ **Live Display**<br>Clock, weekday, date and light state on a 16x2 LCD.
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## 📸 Project Gallery
 
 <div align="center">
 
 ### 🔌 Working Hardware Setup
-<img src="image.png" alt="LPC2148 board wired with LCD and LDR module" width="750">
 
-LPC2148 board connected to the LCD and LDR module
-
+<img src="image.png" alt="Figure 2" width="750">
 <br>
+<sub><b>Figure 2</b> · LPC2148 board wired with LCD and LDR module</sub>
 
-### 📋 On-Device Menu
-<img src="LPC2148 board.jpeg" alt="LCD showing Edit RTC and Schedule menu" width="600">
+<br><br>
 
 ### 📋 On-LCD Menu
-<img src="Menu.jpeg" alt="LCD showing Edit RTC and Schedule menu" width="600">
 
-Main menu on the 16x2 LCD
+<img src="Menu.jpeg" alt="Figure 3" width="600">
+<br>
+<sub><b>Figure 3</b> · Main menu on the 16x2 LCD</sub>
 
 </div>
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## ⚙️ How It Works
 
@@ -95,42 +85,40 @@ Main menu on the 16x2 LCD
 | 2️⃣ | If the menu switch was pressed, open the menu, then show the schedule |
 | 3️⃣ | Read the current time from the RTC |
 | 4️⃣ | Read the LDR and compute lux |
-| 5️⃣ | Turn the light ON if inside the schedule *and* dark, otherwise OFF |
+| 5️⃣ | Turn the light ON if inside the schedule **and** dark, otherwise OFF |
 | 6️⃣ | Update the LCD and repeat from step 2 |
 
 ### 🧠 Decision Rule
 
-c
+```c
 if (InSchedule(h, m, s) && dark)   /* inside the window AND dark */
     lightsOn = 1;
 else
     lightsOn = 0;
-
+```
 
 ### 🌃 Midnight-Crossing Schedule
 
 All times are compared as seconds since midnight.
 
-c
+```c
 if (on < off)  inside = (now >= on && now < off);    /* e.g. 08:00 to 17:00 */
 else           inside = (now >= on || now < off);    /* e.g. 18:00 to 06:00 */
+```
 
-
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## 🔧 Hardware
 
-| Part | Purpose |
-|---|---|
-| 🧠 LPC2148 development board | Microcontroller (ARM7TDMI-S, 12 MHz crystal, PLL to 60 MHz) |
-| 🖥️ 16x2 character LCD (HD44780) | Display, 8-bit mode |
-| 🔢 4x4 matrix keypad | Menu navigation and value entry |
-| 🌗 LDR with a fixed resistor | Ambient light sensing on an ADC channel |
-| 🔘 Push button | External interrupt that opens the menu |
-| 💡 LED (active low) | Stands in for the street light |
-| 🔋 Coin cell (RTC backup) | Keeps the RTC registers when main supply is off |
+🧠 **LPC2148 board** — ARM7TDMI-S, 12 MHz crystal, PLL to 60 MHz<br>
+🖥️ **16x2 LCD (HD44780)** — display in 8-bit mode<br>
+🔢 **4x4 keypad** — menu navigation and value entry<br>
+🌗 **LDR + fixed resistor** — ambient light sensing<br>
+🔘 **Push button** — opens the menu by interrupt<br>
+💡 **LED (active low)** — stands in for the street light<br>
+🔋 **Coin cell** — RTC backup
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## 📌 Pin Map
 
@@ -138,32 +126,37 @@ else           inside = (now >= on || now < off);    /* e.g. 18:00 to 06:00 */
 
 | Function | Pin | Where to Change |
 |---|:---:|---|
-| LCD data D0–D7 | P0.8 – P0.15 | lcd_defines.h (LCD_DATA) |
-| LCD RS | P0.16 | lcd_defines.h (LCD_RS) |
-| LCD RW | P0.17 | lcd_defines.h (LCD_RW) |
-| LCD EN | P0.4 | lcd_defines.h (LCD_EN) |
-| Keypad rows | P1.16 – P1.19 | kpm_defines.h |
-| Keypad columns | P1.20 – P1.23 | kpm_defines.h |
-| LDR (ADC channel 1, AD0.1) | P0.28 | ldr.c, adc.c |
-| Menu switch (EINT0, active low) | P0.1 | eint.c |
-| Street light LED (active low) | P1.24 | output.c |
+| LCD data D0–D7 | `P0.8 – P0.15` | `lcd_defines.h` (`LCD_DATA`) |
+| LCD RS | `P0.16` | `lcd_defines.h` (`LCD_RS`) |
+| LCD RW | `P0.17` | `lcd_defines.h` (`LCD_RW`) |
+| LCD EN | `P0.4` | `lcd_defines.h` (`LCD_EN`) |
+| Keypad rows | `P1.16 – P1.19` | `kpm_defines.h` |
+| Keypad columns | `P1.20 – P1.23` | `kpm_defines.h` |
+| LDR (ADC channel 1, AD0.1) | `P0.28` | `ldr.c`, `adc.c` |
+| Menu switch (EINT0, active low) | `P0.1` | `eint.c` |
+| Street light LED (active low) | `P1.24` | `output.c` |
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## 🧰 Software and Tools
 
-| Tool | Use |
-|---|---|
-| *Embedded C* | Programming language |
-| *Keil µVision* | IDE and ARM compiler |
-| *Flash Magic* | Serial ISP programmer for the .hex file |
-| *Proteus* | Simulator (optional) |
+<div align="center">
 
----
+![C](https://img.shields.io/badge/Language-Embedded%20C-00599C?style=flat-square)
+![Keil](https://img.shields.io/badge/IDE-Keil%20µVision-6A1B9A?style=flat-square)
+![Flash](https://img.shields.io/badge/Programmer-Flash%20Magic-C62828?style=flat-square)
+![Proteus](https://img.shields.io/badge/Simulator-Proteus%20(optional)-1565C0?style=flat-square)
+
+</div>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## 📂 Repository Structure
 
+<details>
+<summary><b>👉 Click to expand</b></summary>
 
+```
 .
 ├── main.c                Main loop: schedule logic, light decision, LCD display
 ├── menu.c / menu.h       Interrupt-opened menu: time, date, day and schedule
@@ -177,19 +170,20 @@ else           inside = (now >= on || now < off);    /* e.g. 18:00 to 06:00 */
 ├── delay.c / delay.h     Delay functions
 ├── defines.h             Bit-manipulation macros
 ├── types.h               Fixed-size type names (u8, u16, u32, s8, f32)
-├── images/               README photos
 └── README.md
+```
 
+Each peripheral has its own `.c` and `.h` pair, so a module can be tested on its own.
 
-Each peripheral has its own .c and .h pair, so a module can be tested on its own.
+</details>
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## 📋 The Menu
 
 The switch interrupt only sets a flag, keeping the handler short. The main loop then opens the menu.
 
-
+```
 Main menu
 ├── 1. EDIT RTC
 │   ├── 1. Time  ── 1.Hour  2.Min    3.Sec
@@ -198,81 +192,89 @@ Main menu
 └── 2. SCHEDULE
     ├── 1. ON time   ── 1.Hour  2.Min  3.Sec
     └── 2. OFF time  ── 1.Hour  2.Min  3.Sec
-
+```
 
 ### 🎹 Keys
 
 | Key | Action |
 |:---:|---|
-| 0 – 9 | Type a number |
-| = | Confirm the value |
-| C | Clear the entry, go back one level, or exit from the main menu |
+| `0` – `9` | Type a number |
+| `=` | Confirm the value |
+| `C` | Clear the entry, go back one level, or exit from the main menu |
 
-Values outside the allowed range show Invalid Value and are asked again.
-*Default schedule:* ON at 18:00:00, OFF at 06:00:00.
+Values outside the allowed range show `Invalid Value` and are asked again.
+**Default schedule:** ON at `18:00:00`, OFF at `06:00:00`.
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## 🖥️ The LCD Display
 
-
+```
 ┌────────────────────┐
 │  16:29:10     TUE  │   ← time and weekday
 │  21/11/2026   OFF  │   ← date and light state
 └────────────────────┘
+```
 
+The state shows `ON` when the street light is on, and `OFF` otherwise.
 
-The state shows ON when the street light is on, and OFF otherwise.
-
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## 🌗 Light Sensing (LDR)
 
-The LDR forms a voltage divider with a fixed resistor (10 kΩ to 3.3 V, LDR to ground). The 10-bit ADC measures the divider voltage V, and the program derives the LDR resistance and an approximate lux value:
+The LDR forms a voltage divider with a fixed resistor (10 kΩ to 3.3 V, LDR to ground). The 10-bit ADC measures the divider voltage `V`, and the program derives the LDR resistance and an approximate lux value:
 
-
+```
 R_ldr = R_fixed * V / (3.3 - V)
 lux   = 10 * (R_10lux / R_ldr) ^ (1 / gamma)       R_10lux = 12 kΩ, gamma = 0.7
+```
 
+- ☀️ More light gives a lower LDR resistance and a **higher** lux.
+- 🎚️ The threshold is `BRIGHT_LUX` in `main.c` (100 lux). Above it, the light stays off.
+- 📏 The lux value is an **estimate**. Calibrate by checking the lux in room light and with the LDR covered, then pick a value between the two.
 
-- ☀️ More light gives a lower LDR resistance and a *higher* lux.
-- 🎚️ The threshold is BRIGHT_LUX in main.c (100 lux). Above it, the light stays off.
-- 📏 The lux value is an *estimate*. Calibrate by checking the lux in room light and with the LDR covered, then pick a value between the two.
-
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## 🚀 Build and Run
 
-1. Open Keil µVision and create a project for the *LPC2148* with the startup file from your lab setup.
-2. Add all .c files and tick *Create HEX File* in Options for Target → Output.
-3. Check the pin map against your board (especially LCD_EN, LED and switch pins).
+1. Open Keil µVision and create a project for the **LPC2148** with the startup file from your lab setup.
+2. Add all `.c` files and tick **Create HEX File** in *Options for Target → Output*.
+3. Check the pin map against your board (especially `LCD_EN`, LED and switch pins).
 4. Build the project.
-5. Load the .hex file with Flash Magic.
-6. Reset the board. The LCD shows Adaptive Street Light Control, then the clock.
+5. Load the `.hex` file with Flash Magic.
+6. Reset the board. The LCD shows `Adaptive Street Light Control`, then the clock.
 
 ### 🕒 Clock Setup
 
-The project assumes a 12 MHz crystal, a 60 MHz CPU clock and a 15 MHz peripheral clock (PCLK). The RTC prescalers (PREINT = 456, PREFRAC = 25024) are calculated for 15 MHz. For another PCLK, recalculate:
+The project assumes a 12 MHz crystal, a 60 MHz CPU clock and a 15 MHz peripheral clock (PCLK). The RTC prescalers (`PREINT = 456`, `PREFRAC = 25024`) are calculated for 15 MHz. For another PCLK, recalculate:
 
-
+```
 PREINT  = (PCLK / 32768) - 1
 PREFRAC = PCLK - ((PREINT + 1) * 32768)
+```
 
-
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## 🧪 Simulation in Proteus
 
-Proteus does not include the LPC2148, so use the *LPC2124* (same ARM7 core, similar peripherals).
+<details>
+<summary><b>👉 Click to expand</b></summary>
+
+Proteus does not include the LPC2148, so use the **LPC2124** (same ARM7 core, similar peripherals).
 
 - Set the chip's crystal frequency to 12 MHz.
-- Use LM016L (LCD), KEYPAD-SMALLCALC (keypad), LDR, a button and an LED.
+- Use `LM016L` (LCD), `KEYPAD-SMALLCALC` (keypad), `LDR`, a button and an LED.
 - Give the button's pull-up resistor a real 3.3 V source and wire the LDR divider as described above.
-- If an LCD data line is not driven, clear PINSEL0 and PINSEL1 at the start of main() (not needed on the real board).
+- If an LCD data line is not driven, clear `PINSEL0` and `PINSEL1` at the start of `main()` (not needed on the real board).
 
----
+</details>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## ✅ Testing Each Module
+
+<details>
+<summary><b>👉 Click to expand</b></summary>
 
 Bring the system up one module at a time, so faults are easy to locate:
 
@@ -287,17 +289,19 @@ Bring the system up one module at a time, so faults are easy to locate:
 | 7 | Menu | Edit each field and watch the idle screen |
 | 8 | Complete program | Run everything together |
 
----
+</details>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## ⚠️ Known Limitations
 
-- The *schedule is kept in RAM*, so it returns to defaults after reset (the LPC2148 has no EEPROM). Saving it would need flash or external memory.
-- *RTC timekeeping while powered off* needs a backup battery on VBAT and the RTC clocked from the 32.768 kHz crystal. When clocked from PCLK, it only counts while powered.
-- The lux value is *approximate*.
+- The **schedule is kept in RAM**, so it returns to defaults after reset (the LPC2148 has no EEPROM). Saving it would need flash or external memory.
+- **RTC timekeeping while powered off** needs a backup battery on VBAT *and* the RTC clocked from the 32.768 kHz crystal. When clocked from PCLK, it only counts while powered.
+- The lux value is **approximate**.
 - The LED's own light can affect the LDR and cause flicker, so mount the LDR away from it.
 - A single LED stands in for the street light. A real lamp needs a relay or MOSFET driver.
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## 🔮 Possible Improvements
 
@@ -307,16 +311,18 @@ Bring the system up one module at a time, so faults are easy to locate:
 - [ ] Drive several outputs, or dim them using PWM
 - [ ] Log ON/OFF events with timestamps over UART
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
 ## 👩‍💻 Author
 
 <div align="center">
 
-*Chandana Pavitra*
+**Chandana Pavitra**
 <br>
 Embedded Systems · 2026
 
-⭐ If you found this project useful, give it a star! ⭐
+⭐ *If you found this project useful, give it a star!* ⭐
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:2c5364,100:f7b733&height=120&section=footer" width="100%" alt="">
 
 </div>
