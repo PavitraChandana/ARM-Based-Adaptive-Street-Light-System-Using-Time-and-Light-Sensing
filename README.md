@@ -59,7 +59,7 @@ Fixed timers waste energy: sunset shifts through the year, and on a stormy after
 
 <div align="center">
 
-<img src="images/block-diagram.png"
+<img src="block-diagram.png"
      alt="Adaptive Street Light System Block Diagram"
      width="900">
 
