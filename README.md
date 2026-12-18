@@ -55,6 +55,8 @@ Fixed timers waste energy: sunset shifts through the year, and on a stormy after
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
+<img width="1536" height="1024" alt="Adaptive Street Lighting System Diagram" src="https://github.com/user-attachments/assets/8c5d5444-5e79-427f-b9f3-de6be13a494f" />
+
 ## 📸 Project Gallery
 
 <div align="center">
