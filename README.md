@@ -75,7 +75,7 @@ Fixed timers waste energy: sunset shifts through the year, and on a stormy after
 
 <img src="image.png" alt="Figure 2" width="750">
 <br>
-<sub><b>Figure 2</b> · LPC2148 board wired with LCD and LDR module</sub>
+<sub><b>Figure 3</b> · LPC2148 board wired with LCD and LDR module</sub>
 
 <br><br>
 
@@ -83,7 +83,7 @@ Fixed timers waste energy: sunset shifts through the year, and on a stormy after
 
 <img src="Menu.jpeg" alt="Figure 3" width="600">
 <br>
-<sub><b>Figure 3</b> · Main menu on the 16x2 LCD</sub>
+<sub><b>Figure 4</b> · Main menu on the 16x2 LCD</sub>
 
 </div>
 
