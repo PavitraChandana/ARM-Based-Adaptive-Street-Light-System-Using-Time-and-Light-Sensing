@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:2c5364,100:f7b733&height=260&section=header&text=Adaptive%20Street%20Light&fontSize=46&fontColor=ffffff&fontAlignY=32&desc=Time%20%2B%20Darkness%20Based%20Control&descSize=20&descAlignY=58" width="100%" alt="Adaptive Street Light">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:2c5364,100:f7b733&height=220&section=header&text=Adaptive%20Street%20Light&fontSize=46&fontColor=ffffff&desc=Time%20%2B%20Darkness%20Based%20Control&descAlignY=60" width="100%" alt="Adaptive Street Light">
 
 ### 💡 *Light only when it is needed*
 
@@ -55,7 +55,15 @@ Fixed timers waste energy: sunset shifts through the year, and on a stormy after
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:2c5364,100:f7b733&height=3" width="100%" alt="">
 
-<img width="1536" height="1024" alt="Adaptive Street Lighting System Diagram" src="https://github.com/user-attachments/assets/8c5d5444-5e79-427f-b9f3-de6be13a494f" />
+## 🧩 System Block Diagram
+
+<div align="center">
+
+<img src="images/block-diagram.png" alt="Adaptive Street Light System Block Diagram" width="900">
+
+<sub>Figure 2 · Overall system architecture and working flow</sub>
+
+</div>
 
 ## 📸 Project Gallery
 
@@ -81,14 +89,20 @@ Fixed timers waste energy: sunset shifts through the year, and on a stormy after
 
 ## ⚙️ How It Works
 
+The system continuously checks the RTC time and surrounding light level. The street light turns ON only when the current time is within the user-configured schedule **and** the environment is dark.
+
 | Step | Action |
 |:---:|---|
-| 1️⃣ | Initialise LCD, keypad, LED, RTC, ADC and EINT0 |
-| 2️⃣ | If the menu switch was pressed, open the menu, then show the schedule |
-| 3️⃣ | Read the current time from the RTC |
-| 4️⃣ | Read the LDR and compute lux |
-| 5️⃣ | Turn the light ON if inside the schedule **and** dark, otherwise OFF |
-| 6️⃣ | Update the LCD and repeat from step 2 |
+| 1️⃣ | Initialise the LPC2148 peripherals: LCD, keypad, RTC, ADC, LED output and external interrupt (EINT0). |
+| 2️⃣ | Check whether the menu switch has triggered the external-interrupt flag. |
+| 3️⃣ | If requested, open the menu and let the user edit the time, date, weekday and ON/OFF schedule using the 4×4 keypad. |
+| 4️⃣ | Read the current time from the RTC. |
+| 5️⃣ | Convert the current time and the configured ON/OFF times into seconds since midnight. |
+| 6️⃣ | Check whether the current time falls inside the configured schedule, including schedules that cross midnight. |
+| 7️⃣ | Read the LDR voltage through the 10-bit ADC channel AD0.1 (P0.28). |
+| 8️⃣ | Calculate the approximate LDR resistance and lux value, then compare the result with the darkness threshold. |
+| 9️⃣ | Turn the active-low street-light LED ON only when the time is scheduled **and** the environment is dark; otherwise turn it OFF. |
+| 🔟 | Refresh the LCD with the clock, date, weekday, lux estimate and light status, then repeat the monitoring cycle. |
 
 ### 🧠 Decision Rule
 
