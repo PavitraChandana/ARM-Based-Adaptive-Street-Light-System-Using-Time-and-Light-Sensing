@@ -1,11 +1,10 @@
-<div align="center">
+
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:2c5364,100:f7b733&height=260&section=header&text=Adaptive%20Street%20Light&fontSize=46&fontColor=ffffff&fontAlignY=35&desc=Time%20%2B%20Darkness%20Based%20Control&descSize=20&descAlignY=72" width="100%" alt="Adaptive Street Light">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:2c5364,100:f7b733&height=230&section=header&text=Adaptive%20Street%20Light&fontSize=46&fontColor=ffffff&fontAlignY=38&desc=Time%20%2B%20Darkness%20Based%20Control&descSize=20&descAlignY=55" width="100%" alt="Adaptive Street Light">
 
 </div>
-
 ### 💡 *Light only when it is needed*
 
 ![C](https://img.shields.io/badge/Embedded%20C-00599C?style=for-the-badge&logo=c&logoColor=white)
