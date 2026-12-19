@@ -16,8 +16,7 @@
 <br>
 
 <img src="LPC2148%20board.jpeg" alt="Figure 1" width="850">
-<br>
-<sub><b>Figure 1</b> · Vector LPC2148 ARM7 Development Board</sub>
+<br><sub><b>Figure 1</b> · Vector LPC2148 ARM7 Development Board</sub>
 
 </div>
 
