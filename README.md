@@ -14,7 +14,7 @@
 **[🎯 Overview](#-why-this-project)** • **[✨ Features](#-features)** • **[📸 Gallery](#-project-gallery)** • **[📌 Pins](#-pin-map)** • **[🚀 Run](#-build-and-run)** • **[👩‍💻 Author](#-author)**
 
 <br>
-
+<div align="center">
 <img src="LPC2148%20board.jpeg" alt="Figure 1" width="850">
 <br><sub><b>Figure 1</b> · Vector LPC2148 ARM7 Development Board</sub>
 
